@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Aliya 💕 — Shubham</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;500&family=Great+Vibes&family=Quicksand:wght@300;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="hearts-bg" aria-hidden="true"></div>
+  <div class="bg-pattern" aria-hidden="true"></div>
+  <div class="bg-shimmer" aria-hidden="true"></div>
+  <div class="bg-sparkles" aria-hidden="true"></div>
+  <div class="bg-blobs" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+    <span class="blob blob-4"></span>
+  </div>
+  <div class="floating-hearts" id="floatingHearts" aria-hidden="true">
+    <span>💕</span><span>💖</span><span>💗</span><span>❤️</span><span>💕</span><span>💖</span><span>💗</span><span>❤️</span><span>💕</span>
+  </div>
+  <div class="click-hearts" id="clickHearts"></div>
+
+  <!-- Music: add your own music.mp3 in this folder, or set src to a URL -->
+  <audio id="bgMusic" loop preload="auto" autoplay>
+    <source src="music.mp3" type="audio/mpeg" />
+  </audio>
+  <button type="button" class="music-toggle" id="musicToggle" aria-label="Toggle music" title="Music on/off">
+    <span class="music-icon">🎵</span>
+    <span class="music-label">Music</span>
+  </button>
+
+  <!-- Valentine's Week: today is Rose Day / Propose Day / etc. (Feb 7–14) -->
+  <div class="valentine-day-banner hidden" id="valentineDayBanner" aria-hidden="true"></div>
+
+  <!-- Step 0: Intro (text set by JS for each day) -->
+  <section class="screen intro-screen" id="introScreen">
+    <p class="intro-line" id="introLine1">Something for you this Valentine's</p>
+    <p class="intro-line hinglish" id="introLine2">Tumhare liye, Aliya 💕</p>
+    <p class="intro-tap">Tap anywhere to open</p>
+  </section>
+
+  <!-- Step 1: Short message (typing) -->
+  <section class="screen message-screen hidden" id="messageScreen">
+    <div class="message-card">
+      <p class="message-from">— Shubham</p>
+      <p class="typing-line" id="typingLine"></p>
+      <p class="typing-cursor" id="typingCursor">|</p>
+      <button type="button" class="btn btn-next" id="btnNextMessage">Continue →</button>
+    </div>
+  </section>
+
+  <!-- Step 2: Reasons (content set by JS per day) -->
+  <section class="screen reasons-screen hidden" id="reasonsScreen">
+    <div class="reasons-card">
+      <h2 class="reasons-title" id="reasonsTitle">This Valentine's...</h2>
+      <ul class="reasons-list" id="reasonsList"></ul>
+      <button type="button" class="btn btn-next" id="btnNextReasons">Next →</button>
+    </div>
+  </section>
+
+  <!-- Step 3: The ask (proposal on Propose Day & Valentine's Day only; else day-specific card) -->
+  <section class="screen ask-screen hidden" id="askScreen">
+    <main class="card">
+      <div class="proposal-content" id="proposalContent">
+        <p class="from">From Shubham</p>
+        <h1 class="greeting" id="proposalGreeting">Hey Aliya 💕</h1>
+        <p class="message" id="proposalMessage">So this Valentine's...</p>
+        <h2 class="ask" id="proposalAsk">Will you be my Valentine?<br /><span class="ask-hinglish" id="proposalAskHinglish">Please say yes na! 🙏</span></h2>
+        <div class="buttons" id="buttons">
+          <button type="button" class="btn btn-yes" id="btnYes">Yes!</button>
+          <button type="button" class="btn btn-no" id="btnNo">Hmm...</button>
+        </div>
+        <!-- Bottom reactions should appear only AFTER she clicks "Hmm..." -->
+        <div class="no-reactions hidden" id="noReactions">
+          <!-- Sad image for No path (set src in HTML or replace file) -->
+          <img src="no-sad.jpg" alt="Sad reaction" class="no-reactions-image" id="noImage" />
+        </div>
+      </div>
+      <div class="day-content hidden" id="dayContent">
+        <p class="from">From Shubham</p>
+        <h1 class="greeting" id="dayGreeting">Hey Aliya 💕</h1>
+        <p class="day-message" id="dayMessage"></p>
+        <button type="button" class="btn btn-yes" id="btnDayOk">💐</button>
+      </div>
+    </main>
+  </section>
+
+  <!-- Step 4: Result (text set by JS per day) -->
+  <div class="result hidden" id="result">
+    <div class="result-content">
+      <img src="https://i.postimg.cc/ydj8MGT3/bear-kiss-bear-kisses.gif"
+           alt="Kissing teddy bears"
+           class="result-image"
+           id="yesImage" />
+      <p class="result-text" id="resultText">Yay! Can't wait to celebrate Valentine's with you, Aliya. 💖 — Shubham</p>
+      <div class="hearts-celebration" id="heartsCelebration"></div>
+    </div>
+  </div>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <script src="script.js"></script>
+</body>
+</html>
