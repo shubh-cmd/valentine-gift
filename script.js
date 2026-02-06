@@ -495,6 +495,14 @@
 
   var noReactions = document.getElementById("noReactions");
   var noImage = document.getElementById("noImage");
+  // On initial load, force-hide the bottom reaction bar and image
+  if (noReactions) {
+    noReactions.classList.add('hidden');
+    noReactions.style.display = 'none';
+  }
+  if (noImage) {
+    noImage.style.display = 'none';
+  }
   var noStates = [
     {
       buttonText: 'No 😢',
